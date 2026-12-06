@@ -11,13 +11,15 @@ export const ChatFrame = forwardRef<HTMLDivElement>(function ChatFrame(_, ref) {
   return (
     <div ref={ref} className={styles.frame} aria-hidden="true">
       <div className={styles.topBar}>
-        <span className={styles.brand}>Jaya Prabha</span>
-        <span className={styles.resumeLink}>Résumé PDF</span>
+        <span className={styles.skeletonBrand} />
+        <span className={styles.skeletonPill} />
       </div>
 
       <div className={styles.body}>
         <aside className={styles.rail}>
-          <span className={styles.railLabel}>History</span>
+          <span className={styles.skeletonRailTitle} />
+          <span className={styles.skeletonRailItem} />
+          <span className={styles.skeletonRailItem} />
         </aside>
 
         <div className={styles.stage}>

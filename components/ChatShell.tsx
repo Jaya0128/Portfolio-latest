@@ -2,6 +2,7 @@
 
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import type { CSSProperties } from "react";
+import Link from "next/link";
 import gsap from "gsap";
 import { Flip } from "gsap/Flip";
 import { ANSWERS } from "@/content/answers";
@@ -195,8 +196,8 @@ export function ChatShell({
   useEffect(() => {
     if (typeof document === "undefined") return;
     document.title = activeQuestion
-      ? `${activeQuestion.text} — Jaya Prabha`
-      : "Jaya Prabha — Applied AI Engineer";
+      ? `${activeQuestion.text} | Jaya Prabha`
+      : "Jaya Prabha | Applied AI Engineer";
   }, [activeQuestion]);
 
   if (!visible) return null;
@@ -228,8 +229,18 @@ export function ChatShell({
         </div>
 
         <div className={styles.topActions}>
+          <Link className={styles.topActionBtn} href="/projects">
+            Projects
+          </Link>
+          <button
+            type="button"
+            className={styles.topActionBtn}
+            onClick={(e) => askQuestion("availability", e.currentTarget)}
+          >
+            Contact
+          </button>
           <a
-            className={styles.resumeLink}
+            className={styles.topActionBtn}
             href={assetPath("/Jaya-Prabha-Resume.pdf")}
             target="_blank"
             rel="noopener noreferrer"
@@ -343,16 +354,26 @@ export function ChatShell({
                 role="region"
                 aria-label="All 12 questions"
               >
-                {QUESTIONS.map((q) => (
-                  <button
-                    key={q.id}
-                    type="button"
-                    className={styles.questionChip}
-                    onClick={(e) => askQuestion(q.id, e.currentTarget)}
-                  >
-                    {q.text}
-                  </button>
-                ))}
+                {QUESTIONS.map((q) => {
+                  const visited = history.includes(q.id);
+                  return (
+                    <button
+                      key={q.id}
+                      type="button"
+                      className={`${styles.questionChip} ${
+                        visited ? styles.chipVisited : ""
+                      }`}
+                      onClick={(e) => askQuestion(q.id, e.currentTarget)}
+                    >
+                      {visited && (
+                        <span className={styles.visitedMark} aria-hidden="true">
+                          ✓
+                        </span>
+                      )}
+                      <span>{q.text}</span>
+                    </button>
+                  );
+                })}
               </div>
             )}
 

@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { Block } from "@/content/types";
 import { assetPath } from "@/lib/assets";
 import styles from "./blocks.module.css";
@@ -71,6 +72,10 @@ export function CardsBlock({
                 >
                   See architecture →
                 </button>
+              ) : item.href.startsWith("/projects") ? (
+                <Link className={styles.cardLink} href={item.href}>
+                  Open case study →
+                </Link>
               ) : (
                 <a className={styles.cardLink} href={item.href}>
                   Open →

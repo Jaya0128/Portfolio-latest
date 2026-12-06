@@ -1,7 +1,9 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
 import { QUESTIONS } from "@/content/questions";
+import { assetPath } from "@/lib/assets";
 import { initHeroTransition, scrollToChatStart } from "@/lib/motion";
 import { ChatFrame } from "./ChatFrame";
 import { ChatShell } from "./ChatShell";
@@ -9,10 +11,9 @@ import styles from "./HeroTransition.module.css";
 
 const VALID_QUESTION_IDS = new Set(QUESTIONS.map((q) => q.id));
 
-const PROOF_PILLS = [
-  "AWS SAA-C03",
-  "2,500+ SLA tickets",
-  "Multi-agent AI",
+const HERO_KPIS = [
+  { value: "2,500+", label: "SLA tickets resolved" },
+  { value: "Multi-agent AI", label: "RAG, XGBoost & AWS" },
 ];
 
 export function HeroTransition() {
@@ -86,6 +87,16 @@ export function HeroTransition() {
     });
   };
 
+  const handleOpenCredentials = () => {
+    if (typeof window !== "undefined") {
+      const url = new URL(window.location.href);
+      url.searchParams.set("q", "credentials");
+      window.history.replaceState(null, "", url.toString());
+    }
+    setDeepLinkId("credentials");
+    setIsChatActive(true);
+  };
+
   if (deepLinkId) {
     return (
       <ChatShell
@@ -109,31 +120,70 @@ export function HeroTransition() {
       >
         <div ref={heroCopyRef} className={styles.heroCopy}>
           <p className={styles.eyebrow}>
-            Jaya Prabha — Applied AI Engineer · Bengaluru
+            Jaya Prabha · Applied AI Engineer · Bengaluru
           </p>
           <h1 className={styles.display}>Ask me about my work.</h1>
           <p className={styles.bio}>
-            I build custom AI systems — multi-agent RAG workflows, demand
-            forecasting, and AWS architectures — backed by two years keeping
+            I build custom AI systems (multi-agent RAG workflows, demand
+            forecasting, and AWS architectures) backed by two years keeping
             enterprise cloud software reliable in production.
           </p>
 
-          <div className={styles.proofRow}>
-            {PROOF_PILLS.map((pill) => (
-              <span key={pill} className={styles.proofPill}>
-                <span className={styles.proofDot} aria-hidden="true" />
-                {pill}
+          <div className={styles.kpiStrip}>
+            <button
+              type="button"
+              className={styles.awsKpiCard}
+              onClick={handleOpenCredentials}
+              aria-label="AWS Certified Solutions Architect Associate. Click to view credentials."
+            >
+              <img
+                src={assetPath("/aws-saa-badge.png")}
+                alt="AWS Certified Solutions Architect Associate badge"
+                width={84}
+                height={84}
+                className={styles.awsBadgeImg}
+              />
+              <span className={styles.awsKpiMeta}>
+                <span className={styles.awsKpiEyebrow}>AWS Certified</span>
+                <span className={styles.awsKpiTitle}>
+                  Solutions Architect
+                </span>
+                <span className={styles.awsKpiSub}>Associate (SAA-C03)</span>
               </span>
-            ))}
+            </button>
+
+            <div className={styles.kpiGrid}>
+              {HERO_KPIS.map((kpi) => (
+                <div key={kpi.value} className={styles.kpiCard}>
+                  <p className={styles.kpiValue}>{kpi.value}</p>
+                  <p className={styles.kpiLabel}>{kpi.label}</p>
+                </div>
+              ))}
+            </div>
           </div>
 
-          <button
-            type="button"
-            className={styles.scrollCue}
-            onClick={handleCueClick}
-          >
-            Scroll to start →
-          </button>
+          <div className={styles.ctaRow}>
+            <button
+              type="button"
+              className={styles.scrollCue}
+              onClick={handleCueClick}
+            >
+              Scroll to start →
+            </button>
+
+            <Link href="/projects" className={styles.projectsLink}>
+              Projects showcase →
+            </Link>
+
+            <a
+              href={assetPath("/Jaya-Prabha-Resume.pdf")}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={styles.projectsLink}
+            >
+              Résumé PDF
+            </a>
+          </div>
         </div>
 
         <div className={styles.perspectiveStage}>

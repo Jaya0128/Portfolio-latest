@@ -83,6 +83,7 @@ export const ANSWERS: Record<string, Answer> = {
             title: "Medical Image Search",
             tag: "SHIPPED",
             body: "Sub-second CBIR lookup (VGG16, K-Means, HOG/Gabor).",
+            href: "/projects/cbir",
           },
           {
             title: "42Q Site Automation",
@@ -121,6 +122,7 @@ export const ANSWERS: Record<string, Answer> = {
             title: "Medical Image Search",
             tag: "SHIPPED",
             body: "Sub-second CBIR lookup (VGG16, K-Means, HOG/Gabor).",
+            href: "/projects/cbir",
           },
           {
             title: "42Q Site Automation",
@@ -212,7 +214,7 @@ export const ANSWERS: Record<string, Answer> = {
     simple: [
       {
         type: "lead",
-        text: "Yes — most of my 42Q role was client-facing delivery and support.",
+        text: "Yes. Most of my 42Q role was client-facing delivery and support.",
       },
       {
         type: "metrics",
@@ -230,7 +232,7 @@ export const ANSWERS: Record<string, Answer> = {
     deep: [
       {
         type: "lead",
-        text: "Yes — most of my 42Q role was client-facing delivery and support.",
+        text: "Yes. Most of my 42Q role was client-facing delivery and support.",
       },
       {
         type: "metrics",
@@ -320,8 +322,7 @@ export const ANSWERS: Record<string, Answer> = {
         type: "contact",
         email: "jayaprabha0128@gmail.com",
         links: [
-          { label: "LinkedIn", href: "TODO: LinkedIn URL" },
-          { label: "GitHub", href: "TODO: GitHub URL" },
+          { label: "Ph: 8220583852", href: "tel:8220583852" },
           { label: "Résumé PDF", href: "/Jaya-Prabha-Resume.pdf" },
         ],
       },
@@ -335,8 +336,7 @@ export const ANSWERS: Record<string, Answer> = {
         type: "contact",
         email: "jayaprabha0128@gmail.com",
         links: [
-          { label: "LinkedIn", href: "TODO: LinkedIn URL" },
-          { label: "GitHub", href: "TODO: GitHub URL" },
+          { label: "Ph: 8220583852", href: "tel:8220583852" },
           { label: "Résumé PDF", href: "/Jaya-Prabha-Resume.pdf" },
         ],
       },
@@ -401,6 +401,12 @@ export const ANSWERS: Record<string, Answer> = {
       {
         type: "prose",
         text: "Next improvement: handoff evaluations to catch context loss. TODO: Describe what data the RAG layer searched, and one thing that broke during handoffs.",
+      },
+    ],
+    sources: [
+      {
+        label: "Open Concierge AI case study →",
+        href: "/projects/concierge-ai",
       },
     ],
   },
@@ -639,6 +645,12 @@ export const ANSWERS: Record<string, Answer> = {
             body: "Surfacing customer review sentiment alongside sales trends.",
           },
         ],
+      },
+    ],
+    sources: [
+      {
+        label: "Open Sales Prediction case study →",
+        href: "/projects/sales-prediction",
       },
     ],
   },

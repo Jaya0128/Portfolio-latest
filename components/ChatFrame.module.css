@@ -10,6 +10,8 @@
   overflow: hidden;
   will-change: transform;
   transform-style: preserve-3d;
+  transform-origin: 50% 50%;
+  transform: translateY(46vh) rotateX(55deg) rotateZ(-12deg) scale(0.74);
 }
 
 .topBar {
@@ -22,19 +24,19 @@
   background-color: var(--surface);
 }
 
-.brand {
-  font-family: var(--font-heading);
-  font-weight: 700;
-  font-size: 1rem;
-  letter-spacing: -0.02em;
-  color: var(--text-primary);
+.skeletonBrand {
+  width: 92px;
+  height: 12px;
+  border-radius: 999px;
+  background-color: rgba(255, 255, 255, 0.14);
 }
 
-.resumeLink {
-  font-family: var(--font-code);
-  font-size: 12px;
-  letter-spacing: 0.04em;
-  color: var(--text-secondary);
+.skeletonPill {
+  width: 76px;
+  height: 22px;
+  border-radius: 999px;
+  background-color: rgba(255, 255, 255, 0.08);
+  border: var(--border-hairline);
 }
 
 .body {
@@ -47,14 +49,24 @@
 .rail {
   border-right: var(--border-hairline);
   padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
 }
 
-.railLabel {
-  font-family: var(--font-code);
-  font-size: 11px;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: var(--text-muted);
+.skeletonRailTitle {
+  width: 54px;
+  height: 10px;
+  border-radius: 999px;
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+.skeletonRailItem {
+  width: 100%;
+  height: 30px;
+  border-radius: 8px;
+  background-color: rgba(255, 255, 255, 0.05);
+  border: var(--border-hairline);
 }
 
 .stage {
@@ -103,6 +115,10 @@
 }
 
 @media (max-width: 768px) {
+  .frame {
+    transform: translateY(42vh) rotateX(32deg) rotateZ(-6deg) scale(0.84);
+  }
+
   .topBar {
     padding: 0.75rem 1rem;
   }
@@ -117,5 +133,11 @@
 
   .stage {
     padding: 1rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .frame {
+    transform: none;
   }
 }

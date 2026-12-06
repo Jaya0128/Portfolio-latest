@@ -77,6 +77,18 @@ export function ContactBlock({ block }: { block: ContactBlockData }) {
             );
           }
 
+          if (link.href.startsWith("tel:") || link.href.startsWith("mailto:")) {
+            return (
+              <a
+                key={link.label}
+                className={styles.contactLink}
+                href={link.href}
+              >
+                {link.label}
+              </a>
+            );
+          }
+
           return (
             <a
               key={link.label}

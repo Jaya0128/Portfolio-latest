@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import type { CSSProperties, ReactNode } from "react";
+import Link from "next/link";
 import dynamic from "next/dynamic";
 import gsap from "gsap";
 import { SplitText } from "gsap/SplitText";
@@ -233,6 +234,14 @@ export function AnswerRenderer({ answer, onNavigate }: AnswerRendererProps) {
                 >
                   {src.label}
                 </button>
+              );
+            }
+
+            if (src.href.startsWith("/projects")) {
+              return (
+                <Link key={src.label} className={styles.sourceLink} href={src.href}>
+                  {src.label}
+                </Link>
               );
             }
 

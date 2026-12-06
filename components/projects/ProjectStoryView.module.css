@@ -1,0 +1,377 @@
+.page {
+  min-height: 100vh;
+  background-color: var(--bg);
+  color: var(--text-primary);
+  display: flex;
+  flex-direction: column;
+}
+
+.page *:focus-visible {
+  outline: 2px solid var(--teal);
+  outline-offset: 2px;
+}
+
+.topBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.75rem 1.5rem;
+  border-bottom: var(--border-hairline);
+  background-color: var(--surface);
+}
+
+.topLeft {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.navLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  border: var(--border-hairline);
+  border-radius: var(--radius-pill);
+  background-color: var(--surface-elevated);
+  color: var(--text-secondary);
+  padding: 0.32rem 0.75rem;
+  font-family: var(--font-code);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+
+.navLink:hover {
+  color: var(--text-primary);
+  border-color: var(--border-strong);
+}
+
+.brand {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 1rem;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+  text-decoration: none;
+}
+
+.container {
+  flex: 1;
+  width: 100%;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 1.5rem 1.5rem 2.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.metaRow {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.4rem;
+}
+
+.badgeStatus {
+  border: 1px solid rgba(52, 211, 153, 0.35);
+  background-color: rgba(52, 211, 153, 0.12);
+  color: var(--green);
+  border-radius: var(--radius-pill);
+  padding: 0.15rem 0.55rem;
+  font-family: var(--font-code);
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.badgeModel {
+  border: 1px solid rgba(45, 212, 191, 0.35);
+  background-color: rgba(45, 212, 191, 0.12);
+  color: var(--teal);
+  border-radius: var(--radius-pill);
+  padding: 0.15rem 0.55rem;
+  font-family: var(--font-code);
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.title {
+  font-family: var(--font-heading);
+  font-weight: 800;
+  font-size: clamp(1.65rem, 3vw, 2.35rem);
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  margin: 0;
+}
+
+/* 3-step interactive switcher */
+.stepper {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  padding: 0.3rem;
+  border-radius: var(--radius-pill);
+  background-color: var(--surface);
+  border: var(--border-hairline);
+}
+
+.stepTab {
+  appearance: none;
+  border: 1px solid transparent;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--text-secondary);
+  padding: 0.45rem 0.9rem;
+  font-family: var(--font-code);
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  transition: color 0.15s ease, background-color 0.15s ease,
+    border-color 0.15s ease;
+}
+
+.stepTab:hover {
+  color: var(--text-primary);
+}
+
+.stepTabActive {
+  background-color: rgba(45, 212, 191, 0.14);
+  border-color: rgba(45, 212, 191, 0.35);
+  color: var(--teal);
+  font-weight: 500;
+}
+
+/* Split stage */
+.stageGrid {
+  display: grid;
+  grid-template-columns: minmax(290px, 1.1fr) minmax(300px, 1fr);
+  gap: 1.25rem;
+  align-items: start;
+}
+
+.detailsCard {
+  background-color: var(--surface);
+  border: var(--border-hairline);
+  border-radius: 16px;
+  box-shadow: var(--shadow-soft);
+  padding: 1.25rem 1.4rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.95rem;
+}
+
+.stepEyebrow {
+  font-family: var(--font-code);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--teal);
+  margin: 0;
+}
+
+.stepTitle {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 1.25rem;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  margin: 0;
+}
+
+.stepSummary {
+  font-size: 14.5px;
+  line-height: 1.5;
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+.points {
+  margin: 0;
+  padding-left: 1.15rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  font-size: 14px;
+  line-height: 1.48;
+  color: var(--text-primary);
+}
+
+.stackSection {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.subHeading {
+  font-family: var(--font-code);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+  margin: 0;
+}
+
+.stackRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.stackChip {
+  border: var(--border-hairline);
+  border-radius: var(--radius-pill);
+  background-color: var(--surface-elevated);
+  padding: 0.25rem 0.65rem;
+  font-family: var(--font-code);
+  font-size: 11px;
+  color: var(--text-primary);
+}
+
+.stepNav {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-top: 0.4rem;
+  border-top: var(--border-hairline);
+}
+
+.stepBtn {
+  appearance: none;
+  border: var(--border-hairline);
+  border-radius: var(--radius-pill);
+  background-color: var(--surface-elevated);
+  color: var(--text-primary);
+  padding: 0.4rem 0.85rem;
+  font-family: var(--font-code);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  transition: transform 0.15s ease, border-color 0.15s ease;
+}
+
+.stepBtn:hover:not(:disabled) {
+  transform: translateY(-1px);
+  border-color: var(--border-strong);
+}
+
+.stepBtn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* Right pipeline panel */
+.pipelineCard {
+  background-color: var(--surface);
+  border: var(--border-hairline);
+  border-radius: 16px;
+  box-shadow: var(--shadow-soft);
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.pipelineList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.pipelineItem {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.pipelineNode {
+  border: var(--border-hairline);
+  border-radius: 12px;
+  background-color: var(--surface-elevated);
+  padding: 0.75rem 0.95rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  opacity: 0.55;
+  transition: opacity 0.2s ease, border-color 0.2s ease,
+    background-color 0.2s ease;
+}
+
+.pipelineNodeActive {
+  opacity: 1;
+  border-color: rgba(45, 212, 191, 0.45);
+  background-color: rgba(45, 212, 191, 0.08);
+}
+
+.nodeTitle {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 0.96rem;
+  color: var(--text-primary);
+}
+
+.nodeDetail {
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--text-secondary);
+}
+
+.pipelineArrow {
+  align-self: center;
+  font-family: var(--font-code);
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.demoBox {
+  border: var(--border-hairline);
+  border-radius: 10px;
+  background-color: var(--surface-elevated);
+  padding: 0.75rem 0.9rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.demoText {
+  font-family: var(--font-code);
+  font-size: 11.5px;
+  line-height: 1.45;
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+.relatedLink {
+  align-self: flex-start;
+  font-family: var(--font-code);
+  font-size: 11px;
+  color: var(--teal);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+@media (max-width: 900px) {
+  .stageGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .container {
+    padding: 1rem;
+  }
+}

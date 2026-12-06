@@ -78,8 +78,8 @@ export function initHeroTransition({
     const isMobile = window.matchMedia("(max-width: 768px)").matches;
     const startRotateX = isMobile ? 32 : 55;
     const startRotateZ = isMobile ? -6 : -12;
-    const startScale = isMobile ? 0.84 : 0.76;
-    const startY = isMobile ? "34vh" : "38vh";
+    const startScale = isMobile ? 0.84 : 0.74;
+    const startY = isMobile ? "42vh" : "46vh";
 
     gsap.set(card, {
       transformOrigin: "50% 50%",

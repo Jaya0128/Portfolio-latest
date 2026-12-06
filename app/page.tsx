@@ -36,7 +36,7 @@ function blockToPlainText(block: Block): string {
       return `${block.left.title}: ${block.left.points.join(", ")} | ${block.right.title}: ${block.right.points.join(", ")}`;
     case "credentials":
       return block.items
-        .map((i) => `${i.title} — ${i.org} (${i.when})`)
+        .map((i) => `${i.title}, ${i.org} (${i.when})`)
         .join("; ");
     case "contact":
       return `${block.email} (${block.links.map((l) => l.label).join(", ")})`;

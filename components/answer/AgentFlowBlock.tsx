@@ -9,8 +9,6 @@ type AgentFlowBlockData = Extract<Block, { type: "agentFlow" }>;
 
 export function AgentFlowBlock({ block }: { block: AgentFlowBlockData }) {
   const rootRef = useRef<HTMLDivElement>(null);
-  const fullPathRef = useRef<SVGPathElement>(null);
-  const dotRef = useRef<SVGCircleElement>(null);
 
   const count = Math.max(block.nodes.length, 1);
   const boxW = 120;
@@ -48,25 +46,6 @@ export function AgentFlowBlock({ block }: { block: AgentFlowBlockData }) {
     })
     .filter((d): d is string => Boolean(d));
 
-  // Continuous path across all nodes for the marigold dot travel
-  const travelPathD = block.nodes
-    .map((label, idx) => {
-      const pos = nodeCenters.get(label);
-      if (!pos) return "";
-      const cx = pos.x + boxW / 2;
-      const cy = pos.y + boxH / 2;
-      if (idx === 0) return `M ${cx} ${cy}`;
-      const prevPos = nodeCenters.get(block.nodes[idx - 1]);
-      if (!prevPos) return `L ${cx} ${cy}`;
-      const px = prevPos.x + boxW / 2;
-      const py = prevPos.y + boxH / 2;
-      const jitter = (idx % 2 === 0 ? -1 : 1) * 5;
-      return `C ${px + (cx - px) * 0.4} ${py + jitter}, ${
-        px + (cx - px) * 0.65
-      } ${cy - jitter}, ${cx} ${cy}`;
-    })
-    .join(" ");
-
   useEffect(() => {
     if (!rootRef.current) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -87,38 +66,10 @@ export function AgentFlowBlock({ block }: { block: AgentFlowBlockData }) {
           ease: "power3.out",
         });
       }
-
-      const travelPath = fullPathRef.current;
-      const dot = dotRef.current;
-      if (travelPath && dot) {
-        const totalLength = travelPath.getTotalLength();
-        const tracker = { progress: 0 };
-        gsap.set(dot, { opacity: 0 });
-        gsap.to(tracker, {
-          progress: 1,
-          duration: 0.55,
-          delay: 0.3,
-          ease: "power3.out",
-          onStart: () => {
-            gsap.set(dot, { opacity: 1 });
-          },
-          onUpdate: () => {
-            const pt = travelPath.getPointAtLength(
-              tracker.progress * totalLength
-            );
-            dot.setAttribute("cx", String(pt.x));
-            dot.setAttribute("cy", String(pt.y));
-          },
-        });
-      }
     }, rootRef);
 
     return () => ctx.revert();
   }, [block]);
-
-  const firstNode = block.nodes[0] ? nodeCenters.get(block.nodes[0]) : null;
-  const startDotX = firstNode ? firstNode.x + boxW / 2 : padX + boxW / 2;
-  const startDotY = firstNode ? firstNode.y + boxH / 2 : boxY + boxH / 2;
 
   return (
     <div ref={rootRef} className={styles.diagramCard}>
@@ -128,9 +79,6 @@ export function AgentFlowBlock({ block }: { block: AgentFlowBlockData }) {
         role="img"
         aria-label={`Flow diagram: ${block.nodes.join(" to ")}`}
       >
-        {/* Hidden continuous path for dot travel */}
-        <path ref={fullPathRef} d={travelPathD} fill="none" stroke="none" />
-
         {/* Connector paths */}
         {edgePaths.map((d, idx) => (
           <path
@@ -175,17 +123,6 @@ export function AgentFlowBlock({ block }: { block: AgentFlowBlockData }) {
             </g>
           );
         })}
-
-        {/* Travelling marigold dot */}
-        <circle
-          ref={dotRef}
-          cx={startDotX}
-          cy={startDotY}
-          r="5"
-          fill="var(--marigold)"
-          stroke="var(--bg)"
-          strokeWidth="2"
-        />
       </svg>
 
       <ol className={styles.mobileFlow} aria-label="Flow steps">

@@ -16,10 +16,7 @@ function getInksUsedInBlocks(blocks: Block[], primaryInk: Ink): Set<Ink> {
   const inks = new Set<Ink>([primaryInk]);
 
   for (const block of blocks) {
-    if (block.type === "agentFlow") {
-      // Per DESIGN.md: a marigold dot travels the path
-      inks.add("marigold");
-    } else if (block.type === "logReplay") {
+    if (block.type === "logReplay") {
       // Per DESIGN.md: cause gets a red marker swipe, fix gets green
       for (const line of block.lines) {
         if (line.flag === "cause") inks.add("red");
