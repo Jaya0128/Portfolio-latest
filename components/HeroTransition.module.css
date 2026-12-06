@@ -1,0 +1,136 @@
+.heroSection {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+  background-color: var(--bg);
+}
+
+.perspectiveStage {
+  position: absolute;
+  inset: 0;
+  perspective: 1600px;
+  perspective-origin: 50% 60%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.heroCopy {
+  position: relative;
+  z-index: 2;
+  max-width: 980px;
+  margin: 0 auto;
+  padding: clamp(2rem, 6vh, 4.25rem) clamp(1.25rem, 4vw, 2.5rem) 0;
+  will-change: transform, opacity;
+}
+
+.eyebrow {
+  font-family: var(--font-code);
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--teal);
+  margin: 0 0 0.85rem;
+}
+
+.display {
+  font-family: var(--font-heading);
+  font-weight: 800;
+  font-size: clamp(2.65rem, 7vw, 5.5rem);
+  line-height: 0.98;
+  letter-spacing: -0.035em;
+  color: var(--text-primary);
+  margin: 0 0 1rem;
+  max-width: 13ch;
+}
+
+.bio {
+  font-family: var(--font-sans);
+  font-weight: 400;
+  font-size: clamp(0.98rem, 1.45vw, 1.125rem);
+  line-height: 1.55;
+  color: var(--text-secondary);
+  margin: 0 0 1.25rem;
+  max-width: 58ch;
+}
+
+.proofRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.proofPill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.35rem 0.75rem;
+  border-radius: var(--radius-pill);
+  background-color: var(--surface-elevated);
+  border: var(--border-hairline);
+  font-family: var(--font-code);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  color: var(--text-primary);
+}
+
+.proofDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background-color: var(--teal);
+}
+
+.scrollCue {
+  appearance: none;
+  border: 1px solid rgba(45, 212, 191, 0.35);
+  border-radius: var(--radius-pill);
+  background-color: rgba(45, 212, 191, 0.12);
+  padding: 0.6rem 1.15rem;
+  font-family: var(--font-code);
+  font-size: 12px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--teal);
+  cursor: pointer;
+  transition: transform 0.15s ease, background-color 0.15s ease,
+    border-color 0.15s ease;
+}
+
+.scrollCue:hover {
+  transform: translateY(-2px);
+  background-color: rgba(45, 212, 191, 0.2);
+  border-color: rgba(45, 212, 191, 0.6);
+}
+
+.scrollCue:focus-visible {
+  outline: 2px solid var(--teal);
+  outline-offset: 2px;
+}
+
+.reducedMotionHidden {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.35s ease;
+}
+
+.reducedMotionVisible {
+  opacity: 1;
+  transition: opacity 0.35s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .perspectiveStage {
+    display: none;
+  }
+
+  .heroCopy {
+    transition: opacity 0.35s ease;
+  }
+
+  .scrollCue {
+    transition: none;
+  }
+}

@@ -1,0 +1,400 @@
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Timeline */
+.timelineWrap {
+  position: relative;
+  padding-top: 1rem;
+}
+
+.timelineTrack {
+  position: absolute;
+  top: 1.4rem;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background-color: var(--border-strong);
+  transform-origin: left center;
+}
+
+.timelineList {
+  position: relative;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(105px, 1fr));
+  gap: 0.5rem;
+}
+
+.timelineStop {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.timelineDot {
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  border: 2px solid var(--surface);
+  background-color: var(--answer-ink, var(--marigold));
+  position: relative;
+  z-index: 1;
+}
+
+.timelineCard {
+  border: var(--border-hairline);
+  border-radius: 10px;
+  background-color: var(--surface-elevated);
+  padding: 0.45rem 0.55rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.timelineWhen {
+  font-family: var(--font-code);
+  font-size: 10px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--answer-ink, var(--marigold));
+}
+
+.timelineTitle {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 0.85rem;
+  line-height: 1.2;
+  color: var(--text-primary);
+}
+
+.timelineNote {
+  font-size: 11.5px;
+  line-height: 1.3;
+  color: var(--text-secondary);
+}
+
+/* AgentFlow & AWS Diagram & Forecast shared SVG container */
+.diagramCard {
+  position: relative;
+  border: var(--border-hairline);
+  border-radius: var(--radius-card);
+  background-color: var(--surface-elevated);
+  padding: 0.8rem 0.95rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.diagramSvg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.diagramCaption {
+  font-family: var(--font-code);
+  font-size: 11px;
+  line-height: 1.4;
+  letter-spacing: 0.03em;
+  margin: 0;
+  color: var(--text-secondary);
+}
+
+/* LogReplay */
+.receiptWrap {
+  position: relative;
+  max-width: 64ch;
+}
+
+.receipt {
+  border: var(--border-hairline);
+  border-radius: var(--radius-card);
+  background-color: var(--surface-elevated);
+  padding: 0.85rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.receiptHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: var(--border-hairline);
+  padding-bottom: 0.4rem;
+  font-family: var(--font-code);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+}
+
+.receiptLines {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.receiptLine {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.6rem;
+  align-items: baseline;
+  font-family: var(--font-code);
+  font-size: 12px;
+  line-height: 1.4;
+  padding: 0.2rem 0.45rem;
+  border-radius: 6px;
+  color: var(--text-primary);
+}
+
+.receiptTime {
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.flagCause {
+  background-color: rgba(255, 92, 92, 0.14);
+  border-left: 3px solid var(--red);
+}
+
+.flagCause .receiptTime {
+  color: var(--red);
+}
+
+.flagFix {
+  background-color: rgba(52, 211, 153, 0.14);
+  border-left: 3px solid var(--green);
+}
+
+.flagFix .receiptTime {
+  color: var(--green);
+}
+
+.receiptOutcome {
+  align-self: flex-start;
+  border: 1px solid rgba(245, 183, 49, 0.35);
+  border-radius: var(--radius-pill);
+  background-color: rgba(245, 183, 49, 0.12);
+  color: var(--marigold);
+  font-family: var(--font-code);
+  font-size: 11px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 0.25rem 0.65rem;
+  margin-top: 0.15rem;
+}
+
+.tornEdge {
+  display: none;
+}
+
+/* Forecast sticker */
+.forecastSticker {
+  position: absolute;
+  top: 0.65rem;
+  right: 0.75rem;
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  border-radius: var(--radius-pill);
+  background-color: rgba(56, 189, 248, 0.12);
+  color: var(--blue);
+  font-family: var(--font-code);
+  font-size: 10px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 0.15rem 0.5rem;
+}
+
+/* SkillsMap */
+.skillsWrap {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.skillBand {
+  border: var(--border-hairline);
+  border-radius: var(--radius-card);
+  background-color: var(--surface-elevated);
+  padding: 0.7rem 0.9rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.bandLabel {
+  font-family: var(--font-code);
+  font-size: 11px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin: 0;
+  color: var(--text-secondary);
+}
+
+.skillChips {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.skillChip {
+  font-family: var(--font-code);
+  font-size: 11px;
+  letter-spacing: 0.03em;
+  padding: 0.22rem 0.55rem;
+  border-radius: var(--radius-pill);
+}
+
+.depthShipped {
+  background-color: rgba(45, 212, 191, 0.14);
+  color: var(--teal);
+  border: 1px solid rgba(45, 212, 191, 0.35);
+  font-weight: 500;
+}
+
+.depthBuilt {
+  background-color: var(--surface);
+  color: var(--text-primary);
+  border: 1px solid var(--border-strong);
+}
+
+.depthStudied {
+  background-color: transparent;
+  color: var(--text-secondary);
+  border: 1px dashed var(--border-strong);
+}
+
+/* Mobile vertical fallbacks for complex diagrams */
+.mobileFlow {
+  display: none;
+}
+
+.mobileAws {
+  display: none;
+}
+
+@media (max-width: 560px) {
+  .diagramSvgResponsive {
+    display: none;
+  }
+
+  .mobileFlow {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .mobileFlowNode {
+    border: var(--border-hairline);
+    border-radius: 8px;
+    background-color: var(--surface);
+    color: var(--text-primary);
+    padding: 0.45rem 0.7rem;
+    font-family: var(--font-code);
+    font-size: 12px;
+  }
+
+  .mobileFlowArrow {
+    font-family: var(--font-code);
+    font-size: 12px;
+    color: var(--text-muted);
+    padding-left: 0.75rem;
+  }
+
+  .mobileAws {
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+  }
+
+  .mobileAwsPanel {
+    border: 1px solid rgba(45, 212, 191, 0.3);
+    border-radius: 10px;
+    background-color: rgba(45, 212, 191, 0.06);
+    padding: 0.55rem 0.7rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+
+  .mobileAwsTitle {
+    font-family: var(--font-code);
+    font-size: 11px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--teal);
+    margin: 0;
+  }
+
+  .mobileAwsNode {
+    border: var(--border-hairline);
+    border-radius: 6px;
+    background-color: var(--surface);
+    color: var(--text-primary);
+    padding: 0.35rem 0.55rem;
+    font-family: var(--font-code);
+    font-size: 11px;
+  }
+}
+
+@media (max-width: 768px) {
+  .timelineWrap {
+    padding-top: 0;
+    padding-left: 1.35rem;
+  }
+
+  .timelineTrack {
+    top: 0;
+    bottom: 0;
+    left: 0.32rem;
+    right: auto;
+    width: 2px;
+    height: auto;
+    transform-origin: top center;
+  }
+
+  .timelineList {
+    grid-template-columns: 1fr;
+  }
+
+  .timelineStop {
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 0.6rem;
+  }
+
+  .timelineDot {
+    margin-left: -1.35rem;
+    margin-top: 0.45rem;
+    flex-shrink: 0;
+  }
+
+  .timelineCard {
+    flex: 1;
+  }
+}
