@@ -294,7 +294,7 @@ export const ANSWERS: Record<string, Answer> = {
       },
       {
         type: "prose",
-        text: "Gathered client requirements, wrote change requests, ran UAT before upgrades, and authored runbooks. TODO: Add one short example of a client conversation that changed what got built.",
+        text: "Gathered client requirements, wrote change requests, ran UAT before upgrades, and authored runbooks.",
       },
     ],
     deep: [
@@ -312,7 +312,7 @@ export const ANSWERS: Record<string, Answer> = {
       },
       {
         type: "prose",
-        text: "Gathered client requirements, wrote change requests, ran UAT before upgrades, and authored runbooks. TODO: Add one short example of a client conversation that changed what got built.",
+        text: "Gathered client requirements, wrote change requests, ran UAT before upgrades, and authored runbooks.",
       },
     ],
   },
@@ -438,10 +438,6 @@ export const ANSWERS: Record<string, Answer> = {
         caption:
           "FastAPI, LangChain, PostgreSQL pgvector, Docker, GitHub CI/CD · Google × Kaggle AI Agents Intensive (Nov 2025).",
       },
-      {
-        type: "prose",
-        text: "Next improvement: handoff evaluations to catch context loss. TODO: Describe what data the RAG layer searched, and one thing that broke during handoffs.",
-      },
     ],
     deep: [
       {
@@ -465,10 +461,6 @@ export const ANSWERS: Record<string, Answer> = {
         ],
         caption:
           "FastAPI, LangChain, PostgreSQL pgvector, Docker, GitHub CI/CD · Google × Kaggle AI Agents Intensive (Nov 2025).",
-      },
-      {
-        type: "prose",
-        text: "Next improvement: handoff evaluations to catch context loss. TODO: Describe what data the RAG layer searched, and one thing that broke during handoffs.",
       },
     ],
     sources: [
