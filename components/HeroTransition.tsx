@@ -120,7 +120,7 @@ export function HeroTransition() {
       >
         <div ref={heroCopyRef} className={styles.heroCopy}>
           <p className={styles.eyebrow}>
-            Jaya Prabha · Applied AI Engineer · Bengaluru
+            Jaya Prabha · Forward Deployed Engineer · Bengaluru
           </p>
           <h1 className={styles.display}>Ask me about my work.</h1>
           <p className={styles.bio}>

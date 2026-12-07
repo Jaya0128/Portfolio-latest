@@ -31,10 +31,10 @@ function getInksUsedInBlocks(blocks: Block[], primaryInk: Ink): Set<Ink> {
 describe("Question bank and answers", () => {
   const questionIds = new Set(QUESTIONS.map((q) => q.id));
 
-  it("contains all 12 questions (6 hiring, 6 engineer) with unique ids", () => {
-    expect(QUESTIONS).toHaveLength(12);
-    expect(questionIds.size).toBe(12);
-    expect(QUESTIONS.filter((q) => q.audience === "hiring")).toHaveLength(6);
+  it("contains all 13 questions (7 hiring, 6 engineer) with unique ids", () => {
+    expect(QUESTIONS).toHaveLength(13);
+    expect(questionIds.size).toBe(13);
+    expect(QUESTIONS.filter((q) => q.audience === "hiring")).toHaveLength(7);
     expect(QUESTIONS.filter((q) => q.audience === "engineer")).toHaveLength(6);
   });
 

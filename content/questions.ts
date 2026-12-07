@@ -1,7 +1,7 @@
 import type { Question } from "./types";
 
 export const QUESTIONS: Question[] = [
-  // 6 hiring-oriented questions
+  // 7 hiring-oriented questions
   {
     id: "who-are-you",
     text: "Who are you, in 30 seconds?",
@@ -12,7 +12,11 @@ export const QUESTIONS: Question[] = [
       "short intro",
       "bio and career summary",
     ],
-    next: ["what-have-you-built", "roles-that-fit", "concierge-architecture"],
+    next: [
+      "cross-domain-adaptability",
+      "what-have-you-built",
+      "roles-that-fit",
+    ],
   },
   {
     id: "what-have-you-built",
@@ -34,9 +38,21 @@ export const QUESTIONS: Question[] = [
       "what job are you looking for",
       "target roles",
       "which positions suit you",
-      "applied ai or ml engineer",
+      "forward deployed or applied ai engineer",
     ],
-    next: ["work-with-clients", "credentials", "availability"],
+    next: ["cross-domain-adaptability", "work-with-clients", "availability"],
+  },
+  {
+    id: "cross-domain-adaptability",
+    text: "How do you adapt across dev, support, AI, AWS, and data?",
+    audience: "hiring",
+    aliases: [
+      "adaptability across domains",
+      "versatile engineer dev support ai cloud data",
+      "cross functional skills",
+      "switching between domains",
+    ],
+    next: ["what-have-you-built", "aws-architecture-principles", "availability"],
   },
   {
     id: "work-with-clients",
@@ -60,7 +76,7 @@ export const QUESTIONS: Question[] = [
       "academic background",
       "education and qualifications",
     ],
-    next: ["aws-llm-deploy", "toolkit", "availability"],
+    next: ["aws-architecture-principles", "aws-llm-deploy", "toolkit"],
   },
   {
     id: "availability",
@@ -70,7 +86,7 @@ export const QUESTIONS: Question[] = [
       "contact details",
       "notice period and location",
       "how to hire you",
-      "email linkedin github",
+      "email phone number",
     ],
     next: ["who-are-you", "what-have-you-built"],
   },
@@ -98,19 +114,19 @@ export const QUESTIONS: Question[] = [
       "new relic alerts and opensearch",
       "42q support improvements",
     ],
-    next: ["hardest-incident", "aws-llm-deploy", "work-with-clients"],
+    next: ["aws-architecture-principles", "aws-llm-deploy", "work-with-clients"],
   },
   {
-    id: "hardest-incident",
-    text: "Tell me about your hardest production incident.",
+    id: "aws-architecture-principles",
+    text: "How do you design reliable, cost-aware systems on AWS?",
     audience: "engineer",
     aliases: [
-      "production outage debugging",
-      "root cause analysis story",
-      "toughest bug in production",
-      "2am incident postmortem",
+      "aws solutions architect design",
+      "ec2 auto scaling s3 iam cloudwatch",
+      "high availability and security on aws",
+      "well architected framework",
     ],
-    next: ["resolution-time", "toolkit", "work-with-clients"],
+    next: ["aws-llm-deploy", "credentials", "toolkit"],
   },
   {
     id: "forecast-validation",
@@ -134,7 +150,7 @@ export const QUESTIONS: Question[] = [
       "lambda vs ecs for llm",
       "cloud architecture for ai",
     ],
-    next: ["credentials", "concierge-architecture", "toolkit"],
+    next: ["aws-architecture-principles", "credentials", "concierge-architecture"],
   },
   {
     id: "toolkit",
@@ -146,6 +162,6 @@ export const QUESTIONS: Question[] = [
       "what tools do you use",
       "shipped vs built vs studied",
     ],
-    next: ["aws-llm-deploy", "credentials", "concierge-architecture"],
+    next: ["aws-architecture-principles", "aws-llm-deploy", "credentials"],
   },
 ];

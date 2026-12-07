@@ -114,25 +114,48 @@ export function CompareBlock({ block }: { block: CompareBlockData }) {
 export function CredentialsBlock({ block }: { block: CredentialsBlockData }) {
   return (
     <div className={styles.credentialsList}>
-      {block.items.map((item) => (
-        <div key={item.title} className={styles.credentialCard}>
-          {item.badge && (
-            <img
-              src={assetPath(item.badge)}
-              alt={`${item.title} badge`}
-              width={56}
-              height={56}
-              className={styles.badgeImg}
-            />
-          )}
-          <div className={styles.credentialInfo}>
-            <h3 className={styles.credentialTitle}>{item.title}</h3>
-            <p className={styles.credentialMeta}>
-              {item.org} · {item.when}
-            </p>
+      {block.items.map((item) => {
+        const isAws = Boolean(item.badge);
+        const isGold = item.title.toLowerCase().includes("gold medalist");
+        const highlightClass = isAws
+          ? styles.credentialHighlightTeal
+          : isGold
+          ? styles.credentialHighlightGold
+          : "";
+
+        return (
+          <div
+            key={item.title}
+            className={`${styles.credentialCard} ${highlightClass}`}
+          >
+            {item.badge && (
+              <img
+                src={assetPath(item.badge)}
+                alt={`${item.title} badge`}
+                width={76}
+                height={76}
+                className={styles.badgeImg}
+              />
+            )}
+            <div className={styles.credentialInfo}>
+              <div className={styles.credentialTitleRow}>
+                <h3 className={styles.credentialTitle}>{item.title}</h3>
+                {isAws && (
+                  <span className={styles.credentialPillTeal}>Certified</span>
+                )}
+                {isGold && (
+                  <span className={styles.credentialPillGold}>
+                    Gold Medalist
+                  </span>
+                )}
+              </div>
+              <p className={styles.credentialMeta}>
+                {item.org} · {item.when}
+              </p>
+            </div>
           </div>
-        </div>
-      ))}
+        );
+      })}
     </div>
   );
 }

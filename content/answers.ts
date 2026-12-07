@@ -207,6 +207,74 @@ export const ANSWERS: Record<string, Answer> = {
     ],
   },
 
+  // H3b: Cross-domain adaptability
+  "cross-domain-adaptability": {
+    questionId: "cross-domain-adaptability",
+    ink: "marigold",
+    simple: [
+      {
+        type: "lead",
+        text: "I move comfortably between building, debugging, cloud architecture, and data.",
+      },
+      {
+        type: "cards",
+        items: [
+          {
+            title: "Development",
+            body: "Shipped TypeScript site-setup automation, FastAPI/Flask backends, and a 4-screen Flutter app.",
+          },
+          {
+            title: "Production Support",
+            body: "Resolved 2,500+ SLA tickets on 42Q Cloud MES; cut resolution time by ~25% via New Relic & OpenSearch.",
+          },
+          {
+            title: "Applied AI",
+            body: "Built multi-agent RAG workflows (LangChain + pgvector) and VGG16/K-Means medical image search.",
+          },
+          {
+            title: "AWS Cloud",
+            body: "AWS SAA-C03 certified with hands-on EC2, S3, IAM, and Auto Scaling for resilient deployments.",
+          },
+          {
+            title: "Data Analysis",
+            body: "XGBoost demand forecasting, Power BI dashboards, customer segmentation, and recommendation scoring.",
+          },
+        ],
+      },
+    ],
+    deep: [
+      {
+        type: "lead",
+        text: "I move comfortably between building, debugging, cloud architecture, and data.",
+      },
+      {
+        type: "cards",
+        items: [
+          {
+            title: "Development",
+            body: "Shipped TypeScript site-setup automation, FastAPI/Flask backends, and a 4-screen Flutter app.",
+          },
+          {
+            title: "Production Support",
+            body: "Resolved 2,500+ SLA tickets on 42Q Cloud MES; cut resolution time by ~25% via New Relic & OpenSearch.",
+          },
+          {
+            title: "Applied AI",
+            body: "Built multi-agent RAG workflows (LangChain + pgvector) and VGG16/K-Means medical image search.",
+          },
+          {
+            title: "AWS Cloud",
+            body: "AWS SAA-C03 certified with hands-on EC2, S3, IAM, and Auto Scaling for resilient deployments.",
+          },
+          {
+            title: "Data Analysis",
+            body: "XGBoost demand forecasting, Power BI dashboards, customer segmentation, and recommendation scoring.",
+          },
+        ],
+      },
+    ],
+  },
+
   // H4
   "work-with-clients": {
     questionId: "work-with-clients",
@@ -442,10 +510,6 @@ export const ANSWERS: Record<string, Answer> = {
           ],
         },
       },
-      {
-        type: "prose",
-        text: "TODO: Explain how the 25% was measured and which incident types improved most.",
-      },
     ],
     deep: [
       {
@@ -474,73 +538,73 @@ export const ANSWERS: Record<string, Answer> = {
           ],
         },
       },
-      {
-        type: "prose",
-        text: "TODO: Explain how the 25% was measured and which incident types improved most.",
-      },
     ],
   },
 
-  // E3
-  "hardest-incident": {
-    questionId: "hardest-incident",
-    ink: "red",
+  // E3: AWS Solutions Architect principles
+  "aws-architecture-principles": {
+    questionId: "aws-architecture-principles",
+    ink: "teal",
     simple: [
       {
         type: "lead",
-        text: "TODO: One line on what broke in your hardest production incident.",
+        text: "Design for failure, least-privilege security, and predictable cost from day one.",
       },
       {
-        type: "logReplay",
-        lines: [
-          { t: "TODO: T+00m", text: "TODO: First alert or symptom." },
-          { t: "TODO: T+05m", text: "TODO: Initial check / dead end." },
+        type: "cards",
+        items: [
           {
-            t: "TODO: T+15m",
-            text: "TODO: Root cause isolated.",
-            flag: "cause",
+            title: "Availability & Scaling",
+            body: "Multi-AZ EC2 + Auto Scaling behind load balancers, or serverless Lambda when traffic is spiky.",
           },
           {
-            t: "TODO: T+25m",
-            text: "TODO: Fix applied and verified.",
-            flag: "fix",
+            title: "IAM Least Privilege",
+            body: "Scoped execution roles, separate read/write policies, and zero long-lived static credentials.",
           },
-          { t: "TODO: T+35m", text: "TODO: Service confirmed healthy." },
+          {
+            title: "Storage & Cost Control",
+            body: "S3 lifecycle policies, right-sized compute, and managed RDS/serverless tiers to avoid idle spend.",
+          },
+          {
+            title: "Observability First",
+            body: "CloudWatch metrics, structured logs, and threshold alarms so issues surface before users report them.",
+          },
         ],
-        outcome: "TODO: Outcome (e.g. resolved within SLA).",
       },
       {
         type: "prose",
-        text: "TODO: What changed afterwards (alert, runbook, or validation).",
+        text: "Hands-on with EC2, S3, IAM, and Auto Scaling; SAA-C03 certified across serverless, networking, and fault-tolerant architecture.",
       },
     ],
     deep: [
       {
         type: "lead",
-        text: "TODO: One line on what broke in your hardest production incident.",
+        text: "Design for failure, least-privilege security, and predictable cost from day one.",
       },
       {
-        type: "logReplay",
-        lines: [
-          { t: "TODO: T+00m", text: "TODO: First alert or symptom." },
-          { t: "TODO: T+05m", text: "TODO: Initial check / dead end." },
+        type: "cards",
+        items: [
           {
-            t: "TODO: T+15m",
-            text: "TODO: Root cause isolated.",
-            flag: "cause",
+            title: "Availability & Scaling",
+            body: "Multi-AZ EC2 + Auto Scaling behind load balancers, or serverless Lambda when traffic is spiky.",
           },
           {
-            t: "TODO: T+25m",
-            text: "TODO: Fix applied and verified.",
-            flag: "fix",
+            title: "IAM Least Privilege",
+            body: "Scoped execution roles, separate read/write policies, and zero long-lived static credentials.",
           },
-          { t: "TODO: T+35m", text: "TODO: Service confirmed healthy." },
+          {
+            title: "Storage & Cost Control",
+            body: "S3 lifecycle policies, right-sized compute, and managed RDS/serverless tiers to avoid idle spend.",
+          },
+          {
+            title: "Observability First",
+            body: "CloudWatch metrics, structured logs, and threshold alarms so issues surface before users report them.",
+          },
         ],
-        outcome: "TODO: Outcome (e.g. resolved within SLA).",
       },
       {
         type: "prose",
-        text: "TODO: What changed afterwards (alert, runbook, or validation).",
+        text: "Hands-on with EC2, S3, IAM, and Auto Scaling; SAA-C03 certified across serverless, networking, and fault-tolerant architecture.",
       },
     ],
   },

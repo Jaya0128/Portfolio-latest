@@ -2,23 +2,23 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Jaya Prabha | Applied AI Engineer",
+  title: "Jaya Prabha | Forward Deployed Engineer",
   description: "Ask me about my work.",
   openGraph: {
-    title: "Jaya Prabha | Applied AI Engineer",
+    title: "Jaya Prabha | Forward Deployed Engineer",
     description: "Ask me about my work.",
     images: [
       {
         url: "/og-image.png",
         width: 1200,
         height: 630,
-        alt: "Ask me about my work. Jaya Prabha | Applied AI Engineer",
+        alt: "Ask me about my work. Jaya Prabha | Forward Deployed Engineer",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Jaya Prabha | Applied AI Engineer",
+    title: "Jaya Prabha | Forward Deployed Engineer",
     description: "Ask me about my work.",
     images: ["/og-image.png"],
   },

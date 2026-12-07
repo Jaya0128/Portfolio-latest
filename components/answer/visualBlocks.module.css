@@ -205,7 +205,16 @@
   display: none;
 }
 
-/* Forecast sticker */
+/* Forecast sticker & mobile horizontal scroll */
+.forecastScroll {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.forecastSvg {
+  min-width: 480px;
+}
 .forecastSticker {
   position: absolute;
   top: 0.65rem;

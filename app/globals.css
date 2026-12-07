@@ -92,3 +92,9 @@ body {
   pointer-events: none;
   user-select: none;
 }
+
+@media (max-width: 768px) {
+  .cornerMark {
+    display: none;
+  }
+}

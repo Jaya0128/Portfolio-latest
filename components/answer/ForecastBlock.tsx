@@ -68,12 +68,13 @@ export function ForecastBlock({ block }: { block: ForecastBlockData }) {
     <div ref={rootRef} className={styles.diagramCard}>
       <span className={styles.forecastSticker}>XGBOOST</span>
 
-      <svg
-        className={styles.diagramSvg}
-        viewBox={`0 0 ${svgW} ${svgH}`}
-        role="img"
-        aria-label="12-month sales forecast bar chart with confidence ranges and seasonal-naive baseline"
-      >
+      <div className={styles.forecastScroll}>
+        <svg
+          className={`${styles.diagramSvg} ${styles.forecastSvg}`}
+          viewBox={`0 0 ${svgW} ${svgH}`}
+          role="img"
+          aria-label="12-month sales forecast bar chart with confidence ranges and seasonal-naive baseline"
+        >
         {/* Horizontal axis */}
         <line
           x1={padLeft}
@@ -160,7 +161,8 @@ export function ForecastBlock({ block }: { block: ForecastBlockData }) {
           strokeWidth="1.75"
           strokeDasharray="5 4"
         />
-      </svg>
+        </svg>
+      </div>
 
       <p className={styles.diagramCaption}>
         {block.note} Solid blue bars: forecast · Whiskers: confidence range ·

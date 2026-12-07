@@ -197,7 +197,7 @@ export function ChatShell({
     if (typeof document === "undefined") return;
     document.title = activeQuestion
       ? `${activeQuestion.text} | Jaya Prabha`
-      : "Jaya Prabha | Applied AI Engineer";
+      : "Jaya Prabha | Forward Deployed Engineer";
   }, [activeQuestion]);
 
   if (!visible) return null;
@@ -352,7 +352,7 @@ export function ChatShell({
               <div
                 className={styles.allQuestionsDrawer}
                 role="region"
-                aria-label="All 12 questions"
+                aria-label="All 13 questions"
               >
                 {QUESTIONS.map((q) => {
                   const visited = history.includes(q.id);
@@ -395,7 +395,7 @@ export function ChatShell({
                 aria-expanded={showAllQuestions}
                 onClick={() => setShowAllQuestions((prev) => !prev)}
               >
-                {showAllQuestions ? "Close list" : "All questions (12)"}
+                {showAllQuestions ? "Close list" : "All questions (13)"}
               </button>
             </div>
 

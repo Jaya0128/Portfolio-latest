@@ -232,24 +232,61 @@
   transition: opacity 0.35s ease;
 }
 
-@media (max-width: 768px) {
+@media (max-width: 900px) {
   .kpiStrip {
     grid-template-columns: 1fr;
     gap: 0.6rem;
     margin-bottom: 1rem;
   }
+}
+
+@media (max-width: 768px) {
+  .heroCopy {
+    padding: 1.25rem 1rem 0;
+  }
+
+  .display {
+    font-size: clamp(2.15rem, 9vw, 3.25rem);
+    margin-bottom: 0.65rem;
+  }
+
+  .bio {
+    font-size: 0.94rem;
+    margin-bottom: 0.95rem;
+  }
+
+  .awsKpiCard {
+    padding: 0.55rem 0.85rem 0.55rem 0.65rem;
+  }
 
   .awsBadgeImg {
-    width: 68px;
-    height: 68px;
+    width: 64px;
+    height: 64px;
   }
 
   .kpiCard {
-    padding: 0.65rem 0.85rem;
+    padding: 0.6rem 0.8rem;
   }
 
   .kpiValue {
-    font-size: 1.1rem;
+    font-size: 1.08rem;
+  }
+
+  .ctaRow {
+    gap: 0.5rem;
+  }
+
+  .scrollCue,
+  .projectsLink {
+    padding: 0.55rem 0.95rem;
+    font-size: 11px;
+  }
+}
+
+@media (max-width: 440px) {
+  .kpiGrid {
+    grid-template-columns: 1fr;
+    gap: 0.5rem;
   }
 }
 

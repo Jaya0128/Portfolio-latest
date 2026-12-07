@@ -359,9 +359,19 @@
   margin: 0;
 }
 
+@media (max-width: 1024px) {
+  .workspace {
+    grid-template-columns: 185px 1fr;
+  }
+
+  .stage {
+    padding: 1rem 1.25rem;
+  }
+}
+
 @media (max-width: 768px) {
   .topBar {
-    padding: 0.65rem 1rem;
+    padding: 0.6rem 0.9rem;
   }
 
   .workspace {
@@ -372,10 +382,11 @@
   .rail {
     border-right: 0;
     border-bottom: var(--border-hairline);
-    padding: 0.55rem 1rem;
+    padding: 0.5rem 0.9rem;
     flex-direction: row;
     align-items: center;
     overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
   }
 
   .railEmpty {
@@ -388,21 +399,35 @@
 
   .thumb {
     flex-shrink: 0;
-    max-width: 210px;
+    max-width: 200px;
   }
 
   .stage {
-    padding: 0.9rem 1rem;
+    padding: 0.85rem 0.9rem;
+  }
+
+  .openingCard {
+    padding: 1.1rem;
   }
 
   .askBar {
-    padding: 0.65rem 1rem;
+    padding: 0.6rem 0.9rem;
+  }
+
+  .allQuestionsDrawer {
+    max-height: 36vh;
   }
 
   .chipsRow {
     flex-wrap: nowrap;
     overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
     padding-bottom: 0.2rem;
+  }
+
+  .chipsRow::-webkit-scrollbar {
+    display: none;
   }
 
   .questionChip,
