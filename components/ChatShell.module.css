@@ -1,6 +1,8 @@
 .shell {
   position: fixed;
   inset: 0;
+  width: 100%;
+  max-width: 100vw;
   z-index: 20;
   background-color: var(--bg);
   display: flex;
@@ -112,8 +114,9 @@
 .workspace {
   flex: 1;
   display: grid;
-  grid-template-columns: 220px 1fr;
+  grid-template-columns: 220px minmax(0, 1fr);
   min-height: 0;
+  min-width: 0;
 }
 
 /* Left history rail */
@@ -125,6 +128,7 @@
   flex-direction: column;
   gap: 0.65rem;
   overflow-y: auto;
+  min-width: 0;
 }
 
 .railLabel {
@@ -195,12 +199,16 @@
   display: flex;
   flex-direction: column;
   min-height: 0;
+  min-width: 0;
+  width: 100%;
   background-color: var(--bg);
 }
 
 .stage {
   flex: 1;
   overflow-y: auto;
+  overflow-x: hidden;
+  min-width: 0;
   padding: 1.15rem 1.75rem;
   display: flex;
   flex-direction: column;
@@ -277,6 +285,8 @@
   flex-direction: column;
   gap: 0.45rem;
   flex-shrink: 0;
+  min-width: 0;
+  max-width: 100%;
 }
 
 .chipsRow {
@@ -284,6 +294,8 @@
   flex-wrap: wrap;
   align-items: center;
   gap: 0.5rem;
+  min-width: 0;
+  max-width: 100%;
 }
 
 .questionChip {
@@ -361,7 +373,7 @@
 
 @media (max-width: 1024px) {
   .workspace {
-    grid-template-columns: 185px 1fr;
+    grid-template-columns: 185px minmax(0, 1fr);
   }
 
   .stage {
@@ -375,8 +387,8 @@
   }
 
   .workspace {
-    grid-template-columns: 1fr;
-    grid-template-rows: auto 1fr;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr);
   }
 
   .rail {

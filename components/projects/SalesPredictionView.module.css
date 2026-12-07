@@ -157,9 +157,10 @@
 /* Split stage */
 .stageGrid {
   display: grid;
-  grid-template-columns: minmax(290px, 1fr) minmax(320px, 1.35fr);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
   gap: 1.25rem;
   align-items: start;
+  min-width: 0;
 }
 
 .detailsCard {
@@ -171,6 +172,8 @@
   display: flex;
   flex-direction: column;
   gap: 0.95rem;
+  min-width: 0;
+  max-width: 100%;
 }
 
 .stepEyebrow {
@@ -385,6 +388,8 @@
   display: flex;
   flex-direction: column;
   gap: 0.55rem;
+  min-width: 0;
+  max-width: 100%;
 }
 
 .zoomBtn {

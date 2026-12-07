@@ -7,6 +7,8 @@
   padding: 1.25rem 1.5rem;
   max-width: 820px;
   width: 100%;
+  min-width: 0;
+  overflow-wrap: break-word;
   display: flex;
   flex-direction: column;
   gap: 0.9rem;
@@ -16,10 +18,13 @@
   display: flex;
   flex-direction: column;
   gap: 0.9rem;
+  min-width: 0;
 }
 
 .blockItem {
   will-change: transform, opacity;
+  min-width: 0;
+  max-width: 100%;
 }
 
 .sourcesRow {
